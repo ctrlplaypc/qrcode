@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #333;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="qrcode"></div>
+    <p>
+“No trem, o painel sempre exagera os números.
+Para saber a verdadeira força do sistema,
+divida o que vê ao meio, como o maquinista faz em emergências.”
+    </p>
+  </div>
+
+  <!-- Biblioteca de QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const mensagem = `No trem, o painel sempre exagera os números.
+Para saber a verdadeira força do sistema,
+divida o que vê ao meio, como o maquinista faz em emergências.`;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: mensagem,
+      width: 200,
+      height: 200
+    });
+  </script>
+</body>
+</html>
